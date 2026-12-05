@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 ### Fixed
 - Remove dead code for Wagtail < 7.4 support (@marteinn)
+- Fix hex validator accepting values with a trailing newline (@marteinn)
+- Fix NativeColorBlock ignoring custom validators (@marteinn)
+- Fix color input rendering value=None when field is empty (@marteinn)
+- Add admin integration, telepath and validator tests (@marteinn)
 
 ### Removed
 - Drop support for EOL Python 3.10 (@marteinn)

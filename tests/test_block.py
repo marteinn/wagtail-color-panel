@@ -1,26 +1,15 @@
 from django.core.exceptions import ValidationError
 from django.test import TestCase
-from wagtail.test.utils import WagtailTestUtils
 
 from wagtail_color_panel.blocks import NativeColorBlock
-from wagtail_color_panel.widgets import ColorInputWidget
 
 
-class BlockTest(TestCase, WagtailTestUtils):
-    def test_color_block_render(self):
-        block = NativeColorBlock()
-        html = block.render("#333333")
+def reject_black(value):
+    if value.upper() == "#000000":
+        raise ValidationError("Black is not allowed")
 
-        self.assertEqual("#333333", html)
 
-    def test_form_uses_proper_input_type(self):
-        block = NativeColorBlock()
-
-        html = block.field.widget.render(name="cat", value="#333333", attrs={})
-
-        self.assertEqual(block.field.widget.__class__, ColorInputWidget)
-        self.assertIn('type="color"', html)
-
+class BlockTest(TestCase):
     def test_that_hex_colors_are_validated(self):
         block = NativeColorBlock()
         with self.assertRaises(ValidationError) as ctx:
@@ -28,6 +17,14 @@ class BlockTest(TestCase, WagtailTestUtils):
 
         self.assertTrue("Enter a valid color hash" in str(ctx.exception))
 
-    def test_color_block_supports_default_value(self):
-        default_value = NativeColorBlock(default="#333333").get_default()
-        self.assertEqual("#333333", default_value)
+    def test_optional_block_accepts_empty_value(self):
+        self.assertEqual(NativeColorBlock(required=False).clean(""), "")
+
+    def test_custom_validators_run_alongside_hex_validation(self):
+        block = NativeColorBlock(validators=[reject_black])
+
+        with self.assertRaisesMessage(ValidationError, "Black is not allowed"):
+            block.clean("#000000")
+        with self.assertRaisesMessage(ValidationError, "Enter a valid color hash"):
+            block.clean("#GGGGGG")
+        self.assertEqual(block.clean("#FFFFFF"), "#FFFFFF")

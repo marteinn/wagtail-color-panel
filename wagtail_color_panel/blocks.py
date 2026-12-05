@@ -13,7 +13,7 @@ class NativeColorBlock(FieldBlock):
             "help_text": help_text,
             "max_length": 7,
             "min_length": 7,
-            "validators": [hex_triplet_validator],
+            "validators": [hex_triplet_validator, *validators],
         }
         super().__init__(**kwargs)
 
