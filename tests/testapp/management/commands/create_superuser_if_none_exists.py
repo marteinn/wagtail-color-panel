@@ -3,13 +3,6 @@ from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
-    """
-    Create superuser if none exist
-
-    Example:
-        manage.py create_superuser_if_none_exists --user=admin --password=123
-    """
-
     def add_arguments(self, parser):
         parser.add_argument("--user", required=True)
         parser.add_argument("--password", required=True)
@@ -27,4 +20,4 @@ class Command(BaseCommand):
 
         User.objects.create_superuser(username=username, password=password, email=email)
 
-        self.stdout.write('Local user "{}" was created'.format(username))
+        self.stdout.write(f'Local user "{username}" was created')

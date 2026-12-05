@@ -1,7 +1,9 @@
 import json
+from typing import Any
 
 from django.forms import Media, widgets
-from django.utils.safestring import mark_safe
+from django.forms.renderers import BaseRenderer
+from django.utils.safestring import SafeString, mark_safe
 from wagtail.admin.telepath import register
 from wagtail.admin.telepath.widgets import WidgetAdapter
 
@@ -16,11 +18,17 @@ class PolyfillColorInputWidget(widgets.TextInput):
 
         js = ("https://cdnjs.cloudflare.com/ajax/libs/spectrum/1.8.0/spectrum.min.js",)
 
-    def render(self, name, value, attrs=None, renderer=None):
+    def render(
+        self,
+        name: str,
+        value: str | None,
+        attrs: dict[str, Any] | None = None,
+        renderer: BaseRenderer | None = None,
+    ) -> SafeString:
         out = super().render(name, value, attrs, renderer=renderer)
         field_id = attrs["id"]
 
-        return mark_safe(
+        return mark_safe(  # noqa: S308
             out
             + """
             <script>
@@ -46,10 +54,10 @@ class PolyfillColorInputWidget(widgets.TextInput):
         )
 
 
-class ColorInputWidget(widgets.TextInput):  # type: ignore
+class ColorInputWidget(widgets.TextInput):
     template_name = "wagtail_color_panel/widgets/color-input-widget.html"
 
-    def __init__(self, attrs=None):
+    def __init__(self, attrs: dict[str, Any] | None = None) -> None:
         default_attrs = {
             "class": "color-input-widget__text-input",
         }
@@ -57,13 +65,13 @@ class ColorInputWidget(widgets.TextInput):  # type: ignore
         attrs = {**default_attrs, **attrs}
         super().__init__(attrs=attrs)
 
-    def build_attrs(self, *args, **kwargs):
+    def build_attrs(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
         attrs = super().build_attrs(*args, **kwargs)
         attrs["data-controller"] = "color-input"
         return attrs
 
     @property
-    def media(self):
+    def media(self) -> Media:
         return Media(
             css={
                 "all": [

@@ -21,6 +21,5 @@ class HexTripletValidatorTest(SimpleTestCase):
             "#ff0000\n",
             "rgb(255,0,0)",
         ]:
-            with self.subTest(value=value):
-                with self.assertRaises(ValidationError):
-                    hex_triplet_validator(value)
+            with self.subTest(value=value), self.assertRaises(ValidationError):
+                hex_triplet_validator(value)

@@ -70,7 +70,34 @@ line-length = 88
 extend-exclude = ["migrations", "*.md"]
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I"]
+select = ["ALL"]
+ignore = [
+    # Conflicts with the ruff formatter
+    "COM812",
+    # Copyright headers and docstrings, the code is kept self explanatory instead
+    "CPY",
+    "D",
+    # Tests use Django TestCase assertions, which pytest style rules flag
+    "PT009",
+    "PT027",
+    # Keep the Wagtail panels idiom Page.content_panels + [...]
+    "RUF005",
+    # Django declares widgets, media and validators as mutable class attributes
+    "RUF012",
+]
+
+[tool.ruff.lint.flake8-annotations]
+allow-star-arg-any = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "ANN",
+    "S",
+    # Django idioms: model _meta, unused handle args and User = get_user_model()
+    "SLF001",
+    "ARG002",
+    "N806",
+]
 
 [tool.ruff.lint.isort]
 known-first-party = ["wagtail_color_panel", "tests"]

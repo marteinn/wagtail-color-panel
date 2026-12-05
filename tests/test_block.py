@@ -6,7 +6,8 @@ from wagtail_color_panel.blocks import NativeColorBlock
 
 def reject_black(value):
     if value.upper() == "#000000":
-        raise ValidationError("Black is not allowed")
+        message = "Black is not allowed"
+        raise ValidationError(message)
 
 
 class BlockTest(TestCase):

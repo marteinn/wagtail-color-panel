@@ -1,6 +1,6 @@
-import os
+from pathlib import Path
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 ADMINS = (("test@example.com", "test"),)
 
@@ -15,7 +15,6 @@ SECRET_KEY = "RANDOM"
 
 INSTALLED_APPS = [
     "wagtail.contrib.forms",
-    # 'wagtail.contrib.redirects',
     "wagtail.embeds",
     "wagtail.sites",
     "wagtail.users",
@@ -53,7 +52,7 @@ TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [
-            os.path.join(BASE_DIR, "templates"),
+            BASE_DIR / "templates",
         ],
         "OPTIONS": {
             "context_processors": [
@@ -78,4 +77,4 @@ WAGTAIL_SITE_NAME = "Test Site"
 WAGTAILADMIN_BASE_URL = "http://localhost:8000"
 SITE_ID = 1
 STATIC_URL = "/static/"
-STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+STATIC_ROOT = BASE_DIR / "staticfiles"
