@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix color input rendering value=None when field is empty (@marteinn)
 
 ### Removed
+- Remove deprecated PolyfillColorPanel and PolyfillColorInputWidget, use NativeColorPanel instead (@marteinn)
 - Drop support for EOL Wagtail 6.3, 7.0, 7.2, 7.3, Django 4.2 and Python 3.10 (@marteinn)
 
 ## [1.8.1] - 2026-04-12

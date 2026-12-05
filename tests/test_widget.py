@@ -5,7 +5,7 @@ from django.contrib.staticfiles import finders
 from django.test import TestCase
 from wagtail.admin.telepath import JSContext
 
-from wagtail_color_panel.widgets import ColorInputWidget, PolyfillColorInputWidget
+from wagtail_color_panel.widgets import ColorInputWidget
 
 
 class ColorInputWidgetTest(TestCase):
@@ -22,17 +22,3 @@ class ColorInputWidgetTest(TestCase):
         for path in paths:
             with self.subTest(path=path):
                 self.assertIsNotNone(finders.find(f"wagtail_color_panel/{path}"))
-
-
-class PolyfillWidgetTest(TestCase):
-    def test_polyfill_widget_escapes_field_id_with_special_chars(self):
-        widget = PolyfillColorInputWidget()
-
-        html = widget.render(
-            name="color",
-            value="#FF0000",
-            attrs={"id": 'my"field'},
-        )
-
-        self.assertIn(r'$("#" + "my\"field")', html)
-        self.assertNotIn('$("#" + "my"field")', html)

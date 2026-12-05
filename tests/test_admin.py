@@ -5,10 +5,8 @@ from wagtail.test.utils import WagtailTestUtils
 
 from tests.testapp.models import (
     PageWithColorField,
-    PageWithPolyfillColorField,
     PageWithStreamfield,
 )
-from wagtail_color_panel.edit_handlers import PolyfillColorPanel
 
 
 class AdminTestCase(TestCase, WagtailTestUtils):
@@ -83,16 +81,3 @@ class ColorBlockAdminTest(AdminTestCase):
             response, "wagtail_color_panel/js/color-input-widget-telepath.js"
         )
         self.assertContains(response, "#12AB34")
-
-
-class PolyfillColorPanelAdminTest(AdminTestCase):
-    def test_panel_is_deprecated(self):
-        with self.assertWarns(DeprecationWarning):
-            PolyfillColorPanel("color")
-
-    def test_create_view_renders_polyfill_widget(self):
-        response = self.client.get(self.add_url(PageWithPolyfillColorField))
-
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "spectrum.min.js")
-        self.assertContains(response, '$("#" + "id_color")')

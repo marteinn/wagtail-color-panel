@@ -1,57 +1,8 @@
-import json
 from typing import Any
 
 from django.forms import Media, widgets
-from django.forms.renderers import BaseRenderer
-from django.utils.safestring import SafeString, mark_safe
 from wagtail.admin.telepath import register
 from wagtail.admin.telepath.widgets import WidgetAdapter
-
-
-class PolyfillColorInputWidget(widgets.TextInput):
-    class Media:
-        css = {
-            "all": (
-                "https://cdnjs.cloudflare.com/ajax/libs/spectrum/1.8.0/spectrum.min.css",
-            )
-        }
-
-        js = ("https://cdnjs.cloudflare.com/ajax/libs/spectrum/1.8.0/spectrum.min.js",)
-
-    def render(
-        self,
-        name: str,
-        value: str | None,
-        attrs: dict[str, Any] | None = None,
-        renderer: BaseRenderer | None = None,
-    ) -> SafeString:
-        out = super().render(name, value, attrs, renderer=renderer)
-        field_id = attrs["id"]
-
-        return mark_safe(  # noqa: S308
-            out
-            + """
-            <script>
-            (function(){
-                function init() {
-                    $("#" + __FIELD_ID__).spectrum({
-                        showPalette: false,
-                        preferredFormat: "hex",
-                        showInput: true,
-                    });
-                }
-
-                if (document.readyState === 'complete') {
-                    init({});
-                }
-
-                $(window).on('load', function() {
-                    init();
-                });
-            })();
-            </script>
-            """.replace("__FIELD_ID__", json.dumps(field_id))
-        )
 
 
 class ColorInputWidget(widgets.TextInput):
