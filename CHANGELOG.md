@@ -6,9 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Add Python 3.15 support (@marteinn)
+- Add Django 6.1 support (@marteinn)
+- Add Wagtail 7.4, 8.0 and 8.1 support (@marteinn)
+
 ### Changed
 ### Fixed
+- Remove dead code for Wagtail < 7.4 support (@marteinn)
+
 ### Removed
+- Drop support for EOL Python 3.10 (@marteinn)
+- Drop support for EOL Django 4.2 (@marteinn)
+- Drop support for EOL Wagtail 6.3, 7.0, 7.2 and 7.3 (@marteinn)
 
 ## [1.8.1] - 2026-04-12
 ### Fixed
