@@ -41,6 +41,7 @@ docs/_build
 
 # Virtualenv
 venv*
+.venv
 
 # sqlite
 tests.db

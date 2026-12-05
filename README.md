@@ -1,4 +1,4 @@
-[![Test and publish](https://github.com/marteinn/wagtail-color-panel/actions/workflows/main.yml/badge.svg)](https://github.com/marteinn/wagtail-color-panel/actions/workflows/main.yml) [![PyPI version](https://badge.fury.io/py/wagtail-color-panel.svg)](https://badge.fury.io/py/wagtail-color-panel)
+[![CI](https://github.com/marteinn/wagtail-color-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/marteinn/wagtail-color-panel/actions/workflows/ci.yml) [![PyPI version](https://badge.fury.io/py/wagtail-color-panel.svg)](https://badge.fury.io/py/wagtail-color-panel)
 
 # Wagtail-Color-Panel
 
@@ -43,7 +43,7 @@ class MyPage(Page):
 
 ## Contributing
 
-Want to contribute? Awesome. Just send a pull request.
+Want to contribute? Awesome. Read the [contribution documentation](./docs/contributing.md) and send a pull request.
 
 
 ## License
