@@ -54,6 +54,11 @@ module-root = ""
 [dependency-groups]
 lint = ["ruff==0.17.5", "zizmor==1.32.0"]
 
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+django_find_project = false
+pythonpath = ["."]
+
 [tool.coverage.run]
 branch = true
 source = ["wagtail_color_panel"]
