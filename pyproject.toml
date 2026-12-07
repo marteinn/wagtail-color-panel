@@ -52,7 +52,7 @@ build-backend = "uv_build"
 module-root = ""
 
 [dependency-groups]
-lint = ["ruff==0.17.5", "zizmor==1.32.0"]
+lint = ["ruff==0.17.5", "zizmor==1.33.1"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "tests.settings"
