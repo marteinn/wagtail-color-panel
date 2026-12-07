@@ -1,8 +1,6 @@
 from typing import Any
 
 from django.forms import Media, widgets
-from wagtail.admin.telepath import register
-from wagtail.admin.telepath.widgets import WidgetAdapter
 
 
 class ColorInputWidget(widgets.TextInput):
@@ -18,7 +16,10 @@ class ColorInputWidget(widgets.TextInput):
 
     def build_attrs(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
         attrs = super().build_attrs(*args, **kwargs)
-        attrs["data-controller"] = "color-input"
+        attrs["data-color-input-target"] = "text"
+        attrs["data-action"] = " ".join(
+            filter(None, [attrs.get("data-action"), "input->color-input#updatePicker"])
+        )
         return attrs
 
     @property
@@ -30,19 +31,6 @@ class ColorInputWidget(widgets.TextInput):
                 ]
             },
             js=[
-                "wagtail_color_panel/js/color-input-widget.js",
                 "wagtail_color_panel/js/color-input-controller.js",
             ],
         )
-
-
-class ColorInputWidgetAdapter(WidgetAdapter):
-    js_constructor = "wagtail_color_panel.widgets.ColorInput"
-
-    class Media:
-        js = [
-            "wagtail_color_panel/js/color-input-widget-telepath.js",
-        ]
-
-
-register(ColorInputWidgetAdapter(), ColorInputWidget)

@@ -7,6 +7,7 @@
 ## Requirements
 - docker
 - [uv](https://docs.astral.sh/uv/) (for linting and dependency locking)
+- Node, see `.nvmrc` (for the frontend tests)
 
 ## Instruction
 - Run `docker-compose up`
@@ -22,6 +23,11 @@
 - Run the Django system checks, CI fails on warnings:
     ```
     docker-compose run --rm web python manage.py check --fail-level WARNING
+    ```
+- Run the frontend tests for the Stimulus controller with Vitest and jsdom:
+    ```
+    npm ci --ignore-scripts
+    npm test
     ```
 
 ## Commiting

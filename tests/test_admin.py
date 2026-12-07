@@ -27,7 +27,10 @@ class ColorPanelAdminTest(AdminTestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'data-controller="color-input"')
+        self.assertContains(response, 'data-color-input-target="text"')
+        self.assertContains(response, 'data-color-input-target="picker"')
         self.assertContains(response, 'id="id_color-color"')
+        self.assertNotContains(response, 'name="id_color-color"')
         self.assertNotContains(response, 'value="None"')
         self.assertContains(
             response, "wagtail_color_panel/js/color-input-controller.js"
@@ -76,8 +79,7 @@ class ColorBlockAdminTest(AdminTestCase):
         response = self.client.get(reverse("wagtailadmin_pages:edit", args=(page.pk,)))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "wagtail_color_panel.widgets.ColorInput")
         self.assertContains(
-            response, "wagtail_color_panel/js/color-input-widget-telepath.js"
+            response, "wagtail_color_panel/js/color-input-controller.js"
         )
         self.assertContains(response, "#12AB34")

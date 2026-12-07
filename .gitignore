@@ -51,3 +51,6 @@ staticfiles
 
 # Ignore claude config
 CLAUDE.local.md
+
+# node
+node_modules

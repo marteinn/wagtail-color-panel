@@ -11,7 +11,8 @@ Introduces panels for selecting colors in Wagtail.
 
 - NativeColorPanel that can be used in your edit handler
 - NativeColorBlock for usage in a StreamField
-- Based on the native HTML5 color picker
+- Native HTML5 color picker paired with a hex text input
+- No JavaScript dependencies beyond Wagtail
 - A custom db field for improved validation
 
 

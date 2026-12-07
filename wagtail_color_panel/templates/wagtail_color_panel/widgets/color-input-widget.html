@@ -1,4 +1,4 @@
-<div class="color-input-widget">
+<div class="color-input-widget" data-controller="color-input">
     {% include "django/forms/widgets/text.html" %}
-    <input class="color-input-widget__color-input" type="color" name="{{ widget.attrs.id }}-color" {% if widget.value != None %}value="{{ widget.value }}" {% endif %}maxlength="7" id="{{ widget.attrs.id }}-color">
+    <input class="color-input-widget__color-input" type="color" {% if widget.value != None %}value="{{ widget.value }}" {% endif %}id="{{ widget.attrs.id }}-color" data-color-input-target="picker" data-action="input->color-input#updateText">
 </div>

@@ -11,14 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Split CI into ci and deploy workflows, add security scans, lowest dependency tests and coverage threshold (@marteinn)
 - Move to pyproject.toml with uv, ruff and pytest, and publish to PyPI with trusted publishing (@marteinn)
+- Rewrite color input widget as a Stimulus controller without jQuery (@marteinn)
+- Move data-controller from the text input to the widget wrapper, custom color-input-widget.html overrides must be updated (@marteinn)
+- Add frontend tests for the color input controller with Vitest and jsdom (@marteinn)
 
 ### Fixed
 - Fix hex validator accepting values with a trailing newline (@marteinn)
 - Fix NativeColorBlock ignoring custom validators (@marteinn)
 - Fix color input rendering value=None when field is empty (@marteinn)
+- Fix color picker resetting to black while a partial hex value is typed (@marteinn)
 
 ### Removed
 - Remove deprecated PolyfillColorPanel and PolyfillColorInputWidget, use NativeColorPanel instead (@marteinn)
+- Remove ColorInputWidgetAdapter and the custom telepath widget, StreamField now uses the default Wagtail widget (@marteinn)
+- Stop submitting the color picker as a separate form field (@marteinn)
 - Drop support for EOL Wagtail 6.3, 7.0, 7.2, 7.3, Django 4.2 and Python 3.10 (@marteinn)
 
 ## [1.8.1] - 2026-04-12
